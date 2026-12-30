@@ -27,6 +27,10 @@ while guess != answer and tries < 6:
             feedback += "-"
     tries += 1
     print(feedback)
+if guess == answer:
+    print("You win!")
+else:
+    print("You didn't get it in enough tries!")
 
     
     
