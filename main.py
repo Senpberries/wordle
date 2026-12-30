@@ -9,19 +9,24 @@
 import random
 
 word_bank = ["crane", "plant", "ghost", "brick", "mouse"]
-
+tries = 0
 answer = random.choice(word_bank)
 
 
-guess = input("Enter a 5 letter word: ")
-feedback = ""
-for index in range(5):
-    if guess[index] == answer[index]:
-        feedback += "G"
-    elif guess[index] in answer:
-        feedback += "Y"
-    else:
-        feedback += "-"
-print(feedback)
+guess = None
+
+while guess != answer and tries < 6:
+    feedback = ""
+    guess = input("")
+    for index in range(5):
+        if guess[index] == answer[index]:
+            feedback += "G"
+        elif guess[index] in answer:
+            feedback += "Y"
+        else:
+            feedback += "-"
+    tries += 1
+    print(feedback)
+
     
     
